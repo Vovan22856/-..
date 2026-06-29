@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Володимир Козачек — тренер з бігу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0f0d;
+      --bg-soft: #111916;
+      --surface: #162019;
+      --surface-hover: #1c2a22;
+      --accent: #3dff8f;
+      --accent-dim: #2bc46f;
+      --accent-glow: rgba(61, 255, 143, 0.25);
+      --text: #f0f5f2;
+      --text-muted: #8fa396;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 16px;
+      --radius-lg: 24px;
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      --header-h: 72px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+    body {
+      font-family: 'Manrope', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+
+    .container {
+      width: min(1120px, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    .header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--header-h);
+      z-index: 100;
+      background: rgba(10, 15, 13, 0.72);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .header.scrolled { background: rgba(10, 15, 13, 0.92); }
+    .header__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .logo__icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #1a8f55);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .nav__link {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+    .nav__link:hover { color: var(--text); }
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .burger span {
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .burger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn--primary {
+      background: var(--accent);
+      color: #041008;
+      box-shadow: 0 0 0 0 var(--accent-glow);
+    }
+    .btn--primary:hover {
+      background: #52ff9c;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px var(--accent-glow);
+    }
+    .btn--ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn--ghost:hover {
+      border-color: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.04);
+    }
+    .btn--full { width: 100%; }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: var(--header-h);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 20%, rgba(61, 255, 143, 0.12), transparent),
+        radial-gradient(ellipse 50% 40% at 10% 80%, rgba(61, 255, 143, 0.06), transparent),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+    }
+    .hero__grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+    }
+    .hero__content {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      padding-block: 4rem;
+    }
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(61, 255, 143, 0.1);
+      border: 1px solid rgba(61, 255, 143, 0.2);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    .hero__badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+    .hero__title {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+    .hero__title span {
+      background: linear-gradient(135deg, var(--accent), #7dffb8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero__text {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem; }
+    .hero__stats {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .stat__num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+    .stat__label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .hero__visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .hero__card {
+      position: relative;
+      width: min(420px, 100%);
+      aspect-ratio: 4/5;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .hero__card-bg {
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(160deg, rgba(61,255,143,0.15) 0%, transparent 50%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0%25" y1="0%25" x2="100%25" y2="100%25"><stop offset="0%25" style="stop-color:%23162219"/><stop offset="100%25" style="stop-color:%230a0f0d"/></linearGradient></defs><rect fill="url(%23g)" width="400" height="500"/><circle cx="200" cy="180" r="80" fill="%233dff8f" opacity="0.08"/><path d="M0 380 Q100 320 200 360 T400 340 L400 500 L0 500Z" fill="%233dff8f" opacity="0.06"/></svg>') center/cover;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+    .hero__card-info {
+      background: rgba(10, 15, 13, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      width: 100%;
+    }
+    .hero__card-info strong { display: block; margin-bottom: 0.2rem; }
+    .hero__card-info span { font-size: 0.85rem; color: var(--text-muted); }
+    .hero__float {
+      position: absolute;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.1rem;
+      box-shadow: var(--shadow);
+      font-size: 0.85rem;
+      animation: float 4s ease-in-out infinite;
+    }
+    .hero__float--1 { top: 10%; left: -8%; animation-delay: 0s; }
+    .hero__float--2 { bottom: 15%; right: -5%; animation-delay: -2s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    section { padding-block: 5rem; }
+    .section-header { text-align: center; max-width: 560px; margin: 0 auto 3rem; }
+    .section-label {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .section-desc { color: var(--text-muted); }
+
+    .about { background: var(--bg-soft); }
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about__features { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
+    .feature {
+      display: flex;
+      gap: 1rem;
+      padding: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+    .feature:hover { border-color: rgba(61,255,143,0.2); transform: translateX(4px); }
+    .feature__icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(61,255,143,0.1);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+    .feature__title { font-weight: 700; margin-bottom: 0.2rem; }
+    .feature__text { font-size: 0.9rem; color: var(--text-muted); }
+
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card:hover {
+      border-color: rgba(61,255,143,0.25);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.3);
+    }
+    .service-card--featured {
+      border-color: rgba(61,255,143,0.3);
+      background: linear-gradient(160deg, rgba(61,255,143,0.08), var(--surface));
+      position: relative;
+    }
+    .service-card__badge {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: var(--accent);
+      color: #041008;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .service-card__icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(61,255,143,0.12);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .service-card__title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .service-card__desc { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.5rem; flex: 1; }
+    .service-card__price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+    }
+    .service-card__price small { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+    .service-card__list {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+    .service-card__list li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      padding: 0.35rem 0;
+      padding-left: 1.4rem;
+      position: relative;
+    }
+    .service-card__list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .reviews { background: var(--bg-soft); }
+    .reviews__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      transition: var(--transition);
+    }
+    .review-card:hover { border-color: rgba(61,255,143,0.15); }
+    .review-card__stars { color: var(--accent); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .review-card__text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      line-height: 1.7;
+    }
+    .review-card__author { display: flex; align-items: center; gap: 0.85rem; }
+    .review-card__avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-dim), var(--accent));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #041008;
+    }
+    .review-card__name { font-weight: 700; font-size: 0.92rem; }
+    .review-card__meta { font-size: 0.8rem; color: var(--text-muted); }
+
+    .cta { padding-block: 4rem; }
+    .cta__box {
+      background: linear-gradient(135deg, rgba(61,255,143,0.15), rgba(61,255,143,0.03));
+      border: 1px solid rgba(61,255,143,0.2);
+      border-radius: var(--radius-lg);
+      padding: clamp(2rem, 5vw, 4rem);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta__box::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+      top: -100px;
+      right: -50px;
+      pointer-events: none;
+    }
+    .cta__title {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      position: relative;
+    }
+    .cta__text {
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 1.75rem;
+      position: relative;
+    }
+
+    .contacts__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .contact-list { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+    .contact-item:hover { border-color: rgba(61,255,143,0.2); }
+    .contact-item__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(61,255,143,0.1);
+      display: grid;
+      place-items: center;
+    }
+    .contact-item__label { font-size: 0.8rem; color: var(--text-muted); }
+    .contact-item__value { font-weight: 600; }
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      transition: var(--transition);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    .footer__credit {
+      opacity: 0.7;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      width: min(440px, 100%);
+      transform: translateY(20px) scale(0.97);
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+    .modal-overlay.active .modal { transform: translateY(0) scale(1); }
+    .modal__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .modal__title { font-size: 1.3rem; font-weight: 800; }
+    .modal__close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+      transition: color var(--transition);
+    }
+    .modal__close:hover { color: var(--text); }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--accent);
+      color: #041008;
+      padding: 1rem 1.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+      z-index: 300;
+      opacity: 0;
+      transition: var(--transition);
+      box-shadow: 0 8px 32px var(--accent-glow);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .hero__content,
+      .about__grid,
+      .contacts__grid { grid-template-columns: 1fr; }
+      .services__grid,
+      .reviews__grid { grid-template-columns: 1fr; }
+      .hero__visual { order: -1; }
+      .hero__float { display: none; }
+      .nav { display: none; }
+      .nav.active {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        inset: var(--header-h) 0 0 0;
+        background: var(--bg);
+        padding: 2rem;
+        gap: 1.5rem;
+        border-top: 1px solid var(--border);
+      }
+      .burger { display: flex; }
+      .header .btn--primary { display: none; }
+    }
+    @media (max-width: 600px) {
+      section { padding-block: 3.5rem; }
+      .hero__stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">
+        <div class="logo__icon">🏃</div>
+        RunCoach
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#about" class="nav__link">Про мене</a>
+        <a href="#services" class="nav__link">Послуги</a>
+        <a href="#reviews" class="nav__link">Відгуки</a>
+        <a href="#contacts" class="nav__link">Контакти</a>
+      </nav>
+      <button class="btn btn--primary" onclick="openModal()">Записатися</button>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__grid"></div>
+    <div class="container hero__content">
+      <div>
+        <div class="hero__badge">Набір відкритий — 5 місць</div>
+        <h1 class="hero__title">
+          Бігай швидше.<br>
+          <span>Без травм.</span>
+        </h1>
+        <p class="hero__text">
+          Персональні тренування та плани підготовки для новачків і марафонців.
+          Допоможу поставити ціль, відточити техніку та вийти на новий рівень.
+        </p>
+        <div class="hero__actions">
+          <button class="btn btn--primary" onclick="openModal()">Записатися на тренування</button>
+          <a href="#services" class="btn btn--ghost">Дивитися послуги</a>
+        </div>
+        <div class="hero__stats">
+          <div><div class="stat__num">8+</div><div class="stat__label">років досвіду</div></div>
+          <div><div class="stat__num">350+</div><div class="stat__label">учнів</div></div>
+          <div><div class="stat__num">42</div><div class="stat__label">марафони</div></div>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__float hero__float--1">📈 +12% за 8 тижнів</div>
+        <div class="hero__float hero__float--2">🎯 План марафону</div>
+        <div class="hero__card">
+          <div class="hero__card-bg">
+            <div class="hero__card-info">
+              <strong>Володимир Козачек</strong>
+              <span>Сертифікований тренер · Київ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about__grid reveal">
+      <div>
+        <span class="section-label">Про мене</span>
+        <h2 class="section-title">Тренер, який бігає разом із вами</h2>
+        <p class="section-desc">
+          Я — Володимир Козачек, майстер спорту з легкої атлетики з 8-річним досвідом тренерської роботи.
+          Працюю з біговими спортсменами будь-якого рівня: від перших 5 км до кваліфікації на Boston Marathon.
+        </p>
+        <div class="about__features">
+          <div class="feature">
+            <div class="feature__icon">📋</div>
+            <div>
+              <div class="feature__title">Індивідуальний план</div>
+              <div class="feature__text">Програма під ваш рівень, графік і цілі — без шаблонів</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature__icon">🎥</div>
+            <div>
+              <div class="feature__title">Аналіз техніки</div>
+              <div class="feature__text">Відеорозбір бігу та корекція помилок для економії енергії</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature__icon">💬</div>
+            <div>
+              <div class="feature__title">Підтримка 24/7</div>
+              <div class="feature__text">Зворотний зв'язок у месенджері після кожного тренування</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero__card" style="aspect-ratio:1/1;">
+        <div class="hero__card-bg" style="align-items:center;justify-content:center;">
+          <div style="text-align:center;padding:2rem;">
+            <div style="font-size:4rem;margin-bottom:1rem;">🏅</div>
+            <strong style="font-size:1.2rem;display:block;margin-bottom:0.5rem;">Сертифікати</strong>
+            <span style="color:var(--text-muted);font-size:0.9rem;">
+              RRCA Level II · First Aid · Спортивна медицина
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Послуги</span>
+        <h2 class="section-title">Оберіть формат тренувань</h2>
+        <p class="section-desc">Гнучкі пакети для будь-якого рівня підготовки та бюджету</p>
+      </div>
+      <div class="services__grid">
+        <div class="service-card reveal">
+          <div class="service-card__icon">🚀</div>
+          <h3 class="service-card__title">Старт</h3>
+          <p class="service-card__desc">Для тих, хто лише починає бігати або повертається після перерви</p>
+          <div class="service-card__price">1 800 ₴ <small>/ міс</small></div>
+          <ul class="service-card__list">
+            <li>План на 4 тижні</li>
+            <li>2 групові тренування</li>
+            <li>Чат із тренером</li>
+          </ul>
+          <button class="btn btn--ghost btn--full" onclick="openModal('Старт')">Обрати</button>
+        </div>
+        <div class="service-card service-card--featured reveal">
+          <span class="service-card__badge">Популярно</span>
+          <div class="service-card__icon">⚡</div>
+          <h3 class="service-card__title">Прогрес</h3>
+          <p class="service-card__desc">Оптимальний пакет для напівмарафону та покращення результатів</p>
+          <div class="service-card__price">3 500 ₴ <small>/ міс</small></div>
+          <ul class="service-card__list">
+            <li>Персональний план</li>
+            <li>4 тренування + відеорозбір</li>
+            <li>Щотижневий дзвінок</li>
+            <li>Корекція харчування</li>
+          </ul>
+          <button class="btn btn--primary btn--full" onclick="openModal('Прогрес')">Обрати</button>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-card__icon">🏆</div>
+          <h3 class="service-card__title">Еліта</h3>
+          <p class="service-card__desc">Максимальна підготовка до марафону та змагань</p>
+          <div class="service-card__price">6 000 ₴ <small>/ міс</small></div>
+          <ul class="service-card__list">
+            <li>Щоденний моніторинг</li>
+            <li>Необмежені тренування</li>
+            <li>Стратегія старту</li>
+            <li>Супровід на змаганнях</li>
+          </ul>
+          <button class="btn btn--ghost btn--full" onclick="openModal('Еліта')">Обрати</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Відгуки</span>
+        <h2 class="section-title">Що кажуть учні</h2>
+        <p class="section-desc">Реальні історії людей, які змінили свій біг</p>
+      </div>
+      <div class="reviews__grid">
+        <div class="review-card reveal">
+          <div class="review-card__stars">★★★★★</div>
+          <p class="review-card__text">
+            «За 3 місяці пробігла перший напівмарафон за 1:58. Володимир не просто дає план —
+            він пояснює кожне тренування і мотивує, коли хочеться здатися.»
+          </p>
+          <div class="review-card__author">
+            <div class="review-card__avatar">АК</div>
+            <div>
+              <div class="review-card__name">Анна К.</div>
+              <div class="review-card__meta">Напівмарафон · −18 хв за 12 тижнів</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-card__stars">★★★★★</div>
+          <p class="review-card__text">
+            «Прийшов з нуля — за півроку пробіг марафон за 3:42. Відеорозбір техніки
+            повністю прибрав біль у коліні. Рекомендую всім, хто серйозно налаштований.»
+          </p>
+          <div class="review-card__author">
+            <div class="review-card__avatar">ДС</div>
+            <div>
+              <div class="review-card__name">Дмитро С.</div>
+              <div class="review-card__meta">Марафон · перший старт</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card reveal">
+          <div class="review-card__stars">★★★★★</div>
+          <p class="review-card__text">
+            «Готувалася до Boston Marathon — кваліфікувалася з запасом 4 хвилини.
+            Професійний підхід, гнучкий графік і постійна підтримка.»
+          </p>
+          <div class="review-card__author">
+            <div class="review-card__avatar">ОМ</div>
+            <div>
+              <div class="review-card__name">Олена М.</div>
+              <div class="review-card__meta">Boston 2025 · BQ −4:12</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container reveal">
+      <div class="cta__box">
+        <h2 class="cta__title">Готові до першого тренування?</h2>
+        <p class="cta__text">Запишіться на безкоштовну пробну пробіжку — познайомимося, оцінимо рівень і складемо план</p>
+        <button class="btn btn--primary" onclick="openModal()">Записатися безкоштовно</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Контакти</span>
+        <h2 class="section-title">Зв'яжіться зі мною</h2>
+        <p class="section-desc">Відповідаю протягом 2 годин у робочий час</p>
+      </div>
+      <div class="contacts__grid reveal">
+        <div>
+          <div class="contact-list">
+            <a href="tel:+380501873839" class="contact-item">
+              <div class="contact-item__icon">📞</div>
+              <div>
+                <div class="contact-item__label">Телефон</div>
+                <div class="contact-item__value">+38 (050) 187-38-39</div>
+              </div>
+            </a>
+            <a href="mailto:vovakozazachek23@gmail.com" class="contact-item">
+              <div class="contact-item__icon">✉️</div>
+              <div>
+                <div class="contact-item__label">Email</div>
+                <div class="contact-item__value">vovakozazachek23@gmail.com</div>
+              </div>
+            </a>
+            <div class="contact-item">
+              <div class="contact-item__icon">📍</div>
+              <div>
+                <div class="contact-item__label">Локація</div>
+                <div class="contact-item__value">Київ · Гідропарк</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Ім'я</label>
+            <input type="text" id="name" placeholder="Як до вас звертатися?" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" placeholder="+38 (___) ___-__-__" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Повідомлення</label>
+            <textarea id="message" placeholder="Розкажіть про вашу ціль..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Надіслати</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      © 2026 Володимир Козачек · Тренер з бігу. Усі права захищені.
+      <div class="footer__credit">Сайт створено Володимиром Козачком</div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__title">Запис на тренування</h3>
+        <button class="modal__close" onclick="closeModal()" aria-label="Закрити">&times;</button>
+      </div>
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="bookName">Ім'я</label>
+          <input type="text" id="bookName" required>
+        </div>
+        <div class="form-group">
+          <label for="bookPhone">Телефон</label>
+          <input type="tel" id="bookPhone" required>
+        </div>
+        <div class="form-group">
+          <label for="bookPlan">Тариф</label>
+          <select id="bookPlan">
+            <option value="Старт">Старт — 1 800 ₴/міс</option>
+            <option value="Прогрес" selected>Прогрес — 3 500 ₴/міс</option>
+            <option value="Еліта">Еліта — 6 000 ₴/міс</option>
+            <option value="Пробна">Безкоштовна пробна</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Надіслати заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    const burger = document.getElementById('burger');
+    const nav = document.getElementById('nav');
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('active');
+      nav.classList.toggle('active');
+    });
+    nav.querySelectorAll('.nav__link').forEach(link => {
+      link.addEventListener('click', () => {
+        burger.classList.remove('active');
+        nav.classList.remove('active');
+      });
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => revealObserver.observe(el));
+
+    const modal = document.getElementById('modal');
+    function openModal(plan) {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      if (plan) {
+        document.getElementById('bookPlan').value = plan;
+      }
+    }
+    function closeModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      closeModal();
+      showToast('✓ Заявку надіслано! Володимир зв\'яжеться з вами протягом 2 годин.');
+      e.target.reset();
+    });
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('✓ Повідомлення надіслано! Володимир відповість найближчим часом.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
